@@ -19,7 +19,16 @@ function appendToDisplay(input) {
 
 function clearDisplay() {
     display.value = '';
+    
 }
+
+function clearAll() {
+    display.value = '';
+    firstNumber = "";
+    operator = "";
+    secondNumber = "";
+    shouldClearDisplay = false;
+} 
 
 // BASIC CALCULATION FUNCTIONS
 
@@ -64,14 +73,24 @@ function calculate(operator, num1, num2) {
 // OPERATOR AND EQUALS HANDLING
 
 function handleOperator(op) {
-    firstNumber = display.value;
+    //If there is a pending calculation ('=' has not been pressed)
+    if(firstNumber !== "" && operator !== "") {
+        // chaining calculations 
+        secondNumber = display.value;
+        const result = calculate(operator, Number(firstNumber), Number(secondNumber));
+        display.value = result;
+        firstNumber = result;
+    } else {
+        firstNumber = display.value;
+    }
     operator = op;
     shouldClearDisplay = true;
+
 }
 
 function handleEquals() {
     secondNumber = display.value;
-    const result = calculate(operator, firstNumber, secondNumber);
+    const result = calculate(operator, Number(firstNumber), Number(secondNumber));
 
     display.value = result;
 }
