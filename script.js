@@ -45,7 +45,9 @@ function multiply(a, b) {
 }
 
 function divide(a, b) {
-    return a / b;
+    if (b === 0) {
+        return "Yeah No";
+    } else return a / b;
 }
 
 // CALCULATION OPERATION
@@ -72,13 +74,17 @@ function calculate(operator, num1, num2) {
 
 // OPERATOR AND EQUALS HANDLING
 
+function formatResult(num) {
+    return Number(num.toFixed(9));
+}
+
 function handleOperator(op) {
     //If there is a pending calculation ('=' has not been pressed)
     if(firstNumber !== "" && operator !== "") {
         // chaining calculations 
         secondNumber = display.value;
         const result = calculate(operator, Number(firstNumber), Number(secondNumber));
-        display.value = result;
+        display.value = formatResult(result);
         firstNumber = result;
     } else {
         firstNumber = display.value;
@@ -92,5 +98,5 @@ function handleEquals() {
     secondNumber = display.value;
     const result = calculate(operator, Number(firstNumber), Number(secondNumber));
 
-    display.value = result;
+    display.value = formatResult(result);
 }
