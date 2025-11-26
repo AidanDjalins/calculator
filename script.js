@@ -95,8 +95,11 @@ function handleOperator(op) {
 }
 
 function handleEquals() {
+    if (firstNumber === '' || operator === '' || secondNumber === '') {
+        return;
+    }
+    
     secondNumber = display.value;
     const result = calculate(operator, Number(firstNumber), Number(secondNumber));
-
     display.value = formatResult(result);
 }
