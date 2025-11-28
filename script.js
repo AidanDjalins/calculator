@@ -9,11 +9,16 @@ let shouldClearDisplay = false;
 const display = document.getElementById("display");
 
 function appendToDisplay(input) {
-    
     if (shouldClearDisplay) {
         clearDisplay();
         shouldClearDisplay = false;
     } 
+    
+    //to prevent mutiple decimals "." being added
+    if (input === '.' && display.value.includes('.')) {
+        return;
+    }
+    
     display.value += input;
 }
 
@@ -79,6 +84,12 @@ function formatResult(num) {
 }
 
 function handleOperator(op) {
+    // user just clicked an operator (no calc, just replace operator)
+    if (shouldClearDisplay) {
+        operator = op;
+        return;
+    }
+
     //If there is a pending calculation ('=' has not been pressed)
     if(firstNumber !== "" && operator !== "") {
         // chaining calculations 
@@ -95,11 +106,13 @@ function handleOperator(op) {
 }
 
 function handleEquals() {
-    if (firstNumber === '' || operator === '' || secondNumber === '') {
+    if (firstNumber === '' || operator === '' || display.value === '') {
         return;
     }
     
     secondNumber = display.value;
     const result = calculate(operator, Number(firstNumber), Number(secondNumber));
     display.value = formatResult(result);
+
+    shouldClearDisplay = true;
 }
