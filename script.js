@@ -119,10 +119,18 @@ function handleEquals() {
 
 // Keyboard Support
 
+function backspace() {
+    display.value = display.value.slice(0, -1);
+}
+
 document.addEventListener('keydown', (e) => {
     switch (e.key) {
         case 'Enter':
             handleEquals();
+            break;
+
+        case 'Backspace':
+            backspace();
             break;
 
         case 'Escape':
