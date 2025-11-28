@@ -18,7 +18,7 @@ function appendToDisplay(input) {
     if (input === '.' && display.value.includes('.')) {
         return;
     }
-    
+
     display.value += input;
 }
 
@@ -116,3 +116,30 @@ function handleEquals() {
 
     shouldClearDisplay = true;
 }
+
+// Keyboard Support
+
+document.addEventListener('keydown', (e) => {
+    switch (e.key) {
+        case 'Enter':
+            handleEquals();
+            break;
+
+        case 'Escape':
+            clearAll();
+            break;
+
+        case '+':
+        case '-':
+        case '*':
+        case '/':
+            handleOperator(e.key);
+            break;
+
+        default:
+            if (e.key >= '0' && e.key <= '9') {
+                appendToDisplay(e.key);
+            }
+            break;
+    }
+});
